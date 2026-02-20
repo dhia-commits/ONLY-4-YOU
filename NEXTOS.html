@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Important System Prompt</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #ffe6e6; 
+            font-family: 'Courier New', Courier, monospace; 
+            text-align: center;
+            margin: 0;
+            overflow: hidden; 
+        }
+        h1 {
+            color: #d81b60;
+            margin-bottom: 40px;
+            padding: 0 20px;
+        }
+        .btn-container {
+            position: relative;
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap; /* Helps buttons fit on small mobile screens */
+        }
+        button {
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 18px;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        #yesBtn {
+            background-color: #4CAF50;
+            color: white;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        #yesBtn:hover {
+            transform: scale(1.1); 
+            background-color: #45a049;
+        }
+        #noBtn {
+            background-color: #f44336;
+            color: white;
+            position: relative; 
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        /* The magic class that turns No into Yes on mobile */
+        .transformed-yes {
+            background-color: #4CAF50 !important;
+            animation: pulse 0.6s infinite alternate;
+        }
+
+        /* A cool glowing pulse effect for the transformed button */
+        @keyframes pulse {
+            from { transform: scale(1); box-shadow: 0 0 10px #4CAF50; }
+            to { transform: scale(1.15); box-shadow: 0 0 25px #4CAF50; }
+        }
+
+        .hidden {
+            display: none !important;
+        }
+        #successMessage {
+            font-size: 28px;
+            color: #d81b60;
+            font-weight: bold;
+            animation: fadeIn 1s ease-in;
+            padding: 20px;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="mainContent">
+        <h1>System Alert: I have a massive crush on you. <br> Will you be my girlfriend?</h1>
+        <div class="btn-container">
+            <button id="yesBtn">Yes! Initialize Romance.</button>
+            <button id="noBtn">No. Terminate.</button>
+        </div>
+    </div>
+
+    <div id="successMessage" class="hidden">
+        <h2>Compilation Successful! ❤️</h2>
+        <p>You just made me the happiest person!</p>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
+        const mainContent = document.getElementById('mainContent');
+        const successMessage = document.getElementById('successMessage');
+
+        // Function to show the success screen
+        const triggerSuccess = () => {
+            mainContent.classList.add('hidden');
+            successMessage.classList.remove('hidden');
+        };
+
+        // The original Yes button always works
+        yesBtn.addEventListener('click', triggerSuccess);
+
+        // Check if the user is on a touch screen (mobile)
+        const isTouchDevice = window.matchMedia("(hover: none)").matches;
+
+        if (isTouchDevice) {
+            // MOBILE BEHAVIOR: Morph the button
+            noBtn.addEventListener('click', function(e) {
+                if (!this.classList.contains('transformed-yes')) {
+                    e.preventDefault(); // Stop normal click
+                    this.textContent = "You mean Yes? 😏"; // Change the text
+                    this.classList.add('transformed-yes'); // Apply the green color and pulse effect
+                    
+                    // Now make it act like the Yes button on the next tap!
+                    this.addEventListener('click', triggerSuccess);
+                }
+            });
+        } else {
+            // DESKTOP BEHAVIOR: Run away
+            noBtn.addEventListener('mouseover', () => {
+                const x = Math.random() * (window.innerWidth - noBtn.offsetWidth - 20);
+                const y = Math.random() * (window.innerHeight - noBtn.offsetHeight - 20);
+                
+                noBtn.style.position = 'fixed';
+                noBtn.style.left = `${x}px`;
+                noBtn.style.top = `${y}px`;
+            });
+        }
+    </script>
+</body>
+</html>
